@@ -1,0 +1,39 @@
+# Example policy for the three demo servers. Run from anywhere: paths are relative to this file.
+# "python3" must be an interpreter that can run the demo servers (standard library only).
+
+[gateway]
+state_dir = "../demo-run/state"
+lock_file = "../demo-run/policy.lock.json"
+tainted_sensitive = "approve"   # or "deny"
+approval_ttl_seconds = 300
+
+[servers.files]
+command = ["python3", "files_server.py", "../demo-run/notes"]
+
+[servers.files.tools.list_notes]
+action = "allow"
+
+[servers.files.tools.read_note]
+action = "allow"
+reads_untrusted = true
+args.path = { under = "../demo-run/notes", required = true, max_length = 200 }
+
+# write_note is not listed, so it is hidden and blocked (default deny).
+
+[servers.web]
+command = ["python3", "web_server.py"]
+
+[servers.web.tools.fetch_page]
+action = "allow"
+reads_untrusted = true
+args.url = { url_hosts = ["recipes.example"], required = true }
+
+[servers.email]
+command = ["python3", "email_server.py", "../demo-run/outbox.jsonl"]
+
+[servers.email.tools.send_email]
+action = "allow"      # normally allowed...
+sensitive = true      # ...but needs a human once the session is tainted
+args.to = { regex = "[^@\\s,;]+@[^@\\s,;]+", required = true, max_length = 254 }
+args.subject = { max_length = 200 }
+args.body = { max_length = 20000 }

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-warden"
+version = "0.1.0"
+description = "A security gateway between an AI agent and its MCP servers: tool calls are allowed, denied or held for approval by code, not by a prompt. Prototype."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Jizel Ziadi" }]
+dependencies = [
+  "provenance-guard @ git+https://github.com/Jizel14/provenance-guard@f7a400fc8d0a641f6172b9d28fe16da7be12847a",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+mcp-warden = "mcp_warden.cli:main"
+
+[tool.setuptools]
+packages = ["mcp_warden"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
