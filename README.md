@@ -211,7 +211,7 @@ Read [docs/threat-model.md](docs/threat-model.md). The main ones:
 
 No model API was used and no real model has run behind this gateway. No third-party MCP server or agent
 application has been connected to it: the tests and the demo use the small servers and client in this
-repository. Tested on Linux only, with Python 3.14 and 3.13. Python 3.11 and the CI workflow have not been run.
+repository. Tested on Linux only, with Python 3.11, 3.13 (CI) and 3.14.
 
 ## How it was built
 
